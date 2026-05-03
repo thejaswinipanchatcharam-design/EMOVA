@@ -1,0 +1,2 @@
+# Emova uses only Python built-in libraries.
+# This file must exist for Render to detect it as a Python project.
