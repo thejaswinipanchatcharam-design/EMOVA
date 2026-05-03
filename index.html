@@ -432,7 +432,7 @@ window.addEventListener('beforeunload', function(e){
   }
   // Silently clear on intentional close
   hist=[];
-  try{ fetch('http://localhost:3000/end-session',{method:'POST',keepalive:true}); }catch(x){}
+  try{ fetch('https://emova-ugvd.onrender.com/end-session',{method:'POST',keepalive:true}); }catch(x){}
 });
 
 // ── DETECT EMOTION ─────────────────────────────────────────
@@ -536,7 +536,7 @@ async function sendMsg(override){
   const timer=setTimeout(()=>controller.abort(),90000);
 
   try{
-    const res=await fetch('http://localhost:3000/chat',{
+    const res=await fetch('https://emova-ugvd.onrender.com/chat',{
       method:'POST',
       headers:{'Content-Type':'application/json'},
       body:JSON.stringify({messages:hist.slice(-12),emotion:(EM[ek]||EM.neutral).label}),
@@ -624,7 +624,7 @@ async function endSess(){
 
   // Tell server to clear session log
   try{
-    await fetch('http://localhost:3000/end-session',{method:'POST'});
+    await fetch('https://emova-ugvd.onrender.com/end-session',{method:'POST'});
   }catch(e){}
 }
 
